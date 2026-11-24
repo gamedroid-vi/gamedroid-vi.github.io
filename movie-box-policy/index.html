@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Movie Box Player</title>
+  <meta name="description" content="Privacy Policy for Movie Box Player on Android, including local app data, playlists, third-party media providers, advertising, and privacy choices.">
+  <meta name="theme-color" content="#070a12">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #070a12;
+      --surface: #121827;
+      --surface-soft: #171f31;
+      --text: #f4f1f7;
+      --muted: #b7b1be;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, .14);
+      --border: rgba(255, 255, 255, .11);
+      --link: #ff8a86;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(239, 68, 68, .10), transparent 28rem),
+        var(--background);
+      color: var(--text);
+      font: 16px/1.72 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--link); }
+    a:hover { color: #ffc2bf; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip-link { position: absolute; left: 1rem; top: -5rem; padding: .75rem 1rem; background: white; color: black; z-index: 5; }
+    .skip-link:focus { top: 1rem; }
+
+    .wrap { width: min(920px, calc(100% - 40px)); margin-inline: auto; }
+    header { padding: 72px 0 40px; border-bottom: 1px solid var(--border); }
+    .brand { color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: .08em; }
+    .eyebrow { margin: 48px 0 12px; color: var(--link); font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 0; font-size: clamp(2.35rem, 7vw, 4.7rem); line-height: 1.03; letter-spacing: -.045em; }
+    .summary { max-width: 720px; margin: 24px 0 0; color: var(--muted); font-size: 1.08rem; }
+    .dates { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; color: var(--muted); font-size: .9rem; }
+    .dates strong { color: var(--text); }
+
+    main { padding: 38px 0 80px; }
+    .notice { padding: 20px 22px; background: var(--accent-soft); border: 1px solid rgba(239, 68, 68, .35); border-radius: 16px; }
+    .notice strong { color: #ffaaa6; }
+    nav { margin: 30px 0 48px; padding: 22px; border: 1px solid var(--border); border-radius: 16px; background: rgba(18, 24, 39, .72); }
+    nav h2 { margin-top: 0; font-size: 1rem; }
+    nav ol { columns: 2; column-gap: 42px; margin: 0; padding-left: 1.35rem; }
+    nav li { break-inside: avoid; padding: 3px 0; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    section { scroll-margin-top: 20px; padding: 32px 0; border-top: 1px solid var(--border); }
+    section:first-of-type { border-top: 0; }
+    h2 { margin: 0 0 16px; font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.25; }
+    p { margin: 12px 0; }
+    ul { padding-left: 1.4rem; }
+    li { margin: 6px 0; }
+    code { padding: .15em .4em; border-radius: 5px; background: var(--surface-soft); color: #ffd0cd; font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .contact { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    .contact p { margin: 6px 0; }
+    footer { padding: 28px 0 46px; border-top: 1px solid var(--border); color: var(--muted); font-size: .86rem; }
+
+    @media (max-width: 640px) {
+      header { padding-top: 44px; }
+      .eyebrow { margin-top: 36px; }
+      nav ol { columns: 1; }
+      section { padding: 27px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to policy</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Movie Box Player privacy policy home">
+        <span>MOVIE BOX PLAYER</span>
+      </a>
+      <p class="eyebrow">Privacy &amp; data</p>
+      <h1>Privacy Policy</h1>
+      <p class="summary">This policy explains how Movie Box Player accesses, uses, stores, and shares information when you use the Android application.</p>
+      <div class="dates">
+        <span><strong>Effective date:</strong> September 5, 2026</span>
+        <span><strong>Last updated:</strong> November 24, 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="notice">
+      <strong>Media player only.</strong> Movie Box Player lets you connect your own compatible playlists and streaming accounts. It does not provide, host, sell, or distribute television channels, movies, series, playlists, subscriptions, login credentials, or other media content.
+    </div>
+
+    <nav aria-label="Policy contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#information-you-provide">Information you provide</a></li>
+        <li><a href="#local-data">Information stored on your device</a></li>
+        <li><a href="#providers">Third-party media providers</a></li>
+        <li><a href="#advertising">Advertising and Google AdMob</a></li>
+        <li><a href="#use">How information is used</a></li>
+        <li><a href="#sharing">Sharing of information</a></li>
+        <li><a href="#retention">Data retention and deletion</a></li>
+        <li><a href="#security">Data security</a></li>
+        <li><a href="#children">Children's privacy</a></li>
+        <li><a href="#content">Content and legal responsibility</a></li>
+        <li><a href="#international">International data processing</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact">Contact us</a></li>
+      </ol>
+    </nav>
+
+    <section id="information-you-provide">
+      <h2>1. Information You Provide</h2>
+      <p>To connect to a compatible media source, you may enter information such as:</p>
+      <ul>
+        <li>A server URL or playlist URL</li>
+        <li>A username and password</li>
+        <li>An account name used to identify a playlist on your device</li>
+        <li>Other connection information supplied by your media provider</li>
+      </ul>
+      <p>This information is used only to connect the App to the source selected by you.</p>
+      <p>Movie Box Player does not operate a central account system and does not receive or store your media-provider credentials on a developer-controlled server. Connection information is processed on your device and sent to the server or playlist address that you choose.</p>
+    </section>
+
+    <section id="local-data">
+      <h2>2. Information Stored on Your Device</h2>
+      <p>The App may store the following information locally:</p>
+      <ul>
+        <li>Server or playlist connection information</li>
+        <li>Username, password, and login session information</li>
+        <li>Favorite channels and media</li>
+        <li>Continue Watching history</li>
+        <li>Playback position and duration</li>
+        <li>Language and application preferences</li>
+      </ul>
+      <p>Sensitive connection information is stored using Android encrypted storage where supported. Favorites, playback history, and related state are separated by account within the App.</p>
+      <p>This information is not synchronized with a Movie Box Player cloud service. You can remove locally stored account information from the account-management screen. You may remove all locally stored App information by clearing the App's storage or uninstalling the App.</p>
+    </section>
+
+    <section id="providers">
+      <h2>3. Connections to Third-Party Media Providers</h2>
+      <p>Movie Box Player connects directly to URLs and servers configured by the user. These services are independent from Movie Box Player and may receive technical information such as your IP address, device connection information, request time, authentication details, and the media you request.</p>
+      <p>External providers are governed by their own privacy and security practices. We do not control how a third-party media provider processes or retains information. Users should connect only to trusted sources that they are legally authorized to use.</p>
+      <p>Some providers use unencrypted HTTP connections. Information transmitted to an HTTP source, including login credentials, may not be encrypted during transmission. We recommend using HTTPS sources whenever available.</p>
+    </section>
+
+    <section id="advertising">
+      <h2>4. Advertising and Google AdMob</h2>
+      <p>Movie Box Player uses Google AdMob to display advertisements, including banner, native, and interstitial formats. The Google Mobile Ads SDK may automatically collect or share:</p>
+      <ul>
+        <li>IP address, which may be used to estimate general location</li>
+        <li>Advertising ID and other device or account identifiers</li>
+        <li>App launches, advertisement views, taps, and interactions</li>
+        <li>Device and application information</li>
+        <li>Diagnostic information such as performance, startup time, hangs, and energy usage</li>
+        <li>Information used for advertising, measurement, analytics, and fraud prevention</li>
+      </ul>
+      <p>Depending on your location, device settings, and consent choices, advertisements may be personalized or non-personalized. Where required, the App uses Google's User Messaging Platform to request consent before loading advertisements. Available advertising privacy choices can be reopened from the App's Settings screen.</p>
+      <p>Google processes advertising information under its own policies:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+        <li><a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a></li>
+        <li><a href="https://policies.google.com/technologies/ads">Google advertising information</a></li>
+      </ul>
+      <p>You may reset or delete your Android Advertising ID through your device's privacy and advertising settings, where available.</p>
+    </section>
+
+    <section id="use">
+      <h2>5. How Information Is Used</h2>
+      <p>Information processed by the App may be used to:</p>
+      <ul>
+        <li>Connect to and authenticate with a playlist or media server selected by you</li>
+        <li>Organize channels, movies, series, seasons, episodes, and catch-up programs</li>
+        <li>Save favorites, account-specific state, and playback progress</li>
+        <li>Restore your local session and preferences</li>
+        <li>Display advertisements and measure their performance</li>
+        <li>Detect advertising fraud and abuse</li>
+        <li>Maintain application stability and performance</li>
+      </ul>
+      <p>We do not sell your playlist credentials, viewing history, favorites, or other locally stored App information.</p>
+    </section>
+
+    <section id="sharing">
+      <h2>6. Sharing of Information</h2>
+      <p>Movie Box Player does not share locally stored credentials or playback information with the developer's own server.</p>
+      <p>Information may be transmitted to:</p>
+      <ul>
+        <li>The media provider or playlist server selected by you</li>
+        <li>Google and its advertising partners through the Google Mobile Ads SDK</li>
+        <li>Authorities when disclosure is legally required</li>
+      </ul>
+      <p>We do not control information collected independently by external media providers or Google.</p>
+    </section>
+
+    <section id="retention">
+      <h2>7. Data Retention and Deletion</h2>
+      <p>Connection information, favorites, and playback progress remain on your device until you remove the applicable account, clear the App's storage, remove the relevant data, or uninstall the App.</p>
+      <p>Because Movie Box Player does not create or operate user accounts on its own servers, we generally do not possess account data that can be deleted remotely. To delete an account created with a third-party media provider, contact that provider directly.</p>
+      <p>Advertising information collected by Google is retained according to Google's policies and user controls.</p>
+    </section>
+
+    <section id="security">
+      <h2>8. Data Security</h2>
+      <p>We use reasonable technical measures to protect information stored by the App, including Android encrypted storage for sensitive connection information where supported.</p>
+      <p>No storage or transmission method is completely secure. Security also depends on the media provider, network, URL, and protocol selected by the user. We cannot guarantee the security of information sent through an unencrypted HTTP connection or processed by an independent third-party service.</p>
+    </section>
+
+    <section id="children">
+      <h2>9. Children's Privacy</h2>
+      <p>Movie Box Player is not specifically designed for children under the age of 13. We do not knowingly collect personal information from children through a developer-operated account or server.</p>
+      <p>Parents and guardians are responsible for supervising the playlists, media sources, and content accessed by minors.</p>
+    </section>
+
+    <section id="content">
+      <h2>10. Content and Legal Responsibility</h2>
+      <p>Movie Box Player is a media player only. The App does not include a built-in content catalog and does not provide access to any specific broadcaster, streaming platform, movie studio, or content owner.</p>
+      <p>Users are responsible for ensuring that they have the legal right and authorization to access content from their configured sources.</p>
+    </section>
+
+    <section id="international">
+      <h2>11. International Data Processing</h2>
+      <p>Google, advertising partners, and user-selected media providers may process information in countries other than the country where the user resides. Their processing is governed by their respective privacy policies and applicable laws.</p>
+    </section>
+
+    <section id="changes">
+      <h2>12. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy when the App's functionality, legal requirements, or third-party services change. Updates will be published on this page with a revised “Last updated” date. Continued use of the App after an update means that you acknowledge the revised policy.</p>
+    </section>
+
+    <section id="contact">
+      <h2>13. Contact Us</h2>
+      <div class="contact">
+        <p>If you have questions, concerns, or privacy requests related to Movie Box Player, contact:</p>
+        <p><strong>Email:</strong> <a href="mailto:chonguoiviet2018@gmail.com">chonguoiviet2018@gmail.com</a></p>
+        <p><strong>Application:</strong> Movie Box Player</p>
+        <p><strong>Android package:</strong> <code>ib.iptv.movieboxplayer</code></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Movie Box Player · Privacy Policy</div>
+  </footer>
+</body>
+</html>
