@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiss Shot Club - Neon Pool</title>
+<meta name="description" content="Kiss Shot Club is a neon synthwave pool game for Android: 8-Ball and 9-Ball against the AI or a friend, 15 hand-made challenges, a tutorial, achievements and unlockable table styles.">
+<meta property="og:title" content="Kiss Shot Club - Neon Pool">
+<meta property="og:description" content="8-Ball, 9-Ball and 15 trick-shot challenges under the neon lights.">
+<meta property="og:image" content="images/banner.jpg">
+<link rel="icon" type="image/png" href="images/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Serif:wght@900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12062a; --panel: #1f0b3c; --panel-2: #2a0e4a; --text: #fff3fa; --muted: #c7a8e6;
+    --pink: #ff2e97; --cyan: #2ef2ff; --gold: #ffc94a; --sunset: #ff9a3c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--cyan); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- hero: sunset, sun, neon grid */
+  .hero {
+    position: relative; overflow: hidden; text-align: center; padding: 72px 0 150px;
+    background: linear-gradient(180deg, #12062a 0%, #3b0e5a 40%, #a3237f 68%, #ff5e8a 82%, #ff9a3c 92%);
+  }
+  .hero::before { /* striped sun */
+    content: ""; position: absolute; left: 50%; bottom: 70px; width: 380px; height: 380px; margin-left: -190px;
+    border-radius: 50%; background: linear-gradient(180deg, #ffd95a, #ff4f8b 60%); opacity: .55;
+    -webkit-mask: linear-gradient(180deg, #000 45%, transparent 45%, transparent 49%, #000 49%, #000 57%, transparent 57%, transparent 62%, #000 62%, #000 68%, transparent 68%);
+            mask: linear-gradient(180deg, #000 45%, transparent 45%, transparent 49%, #000 49%, #000 57%, transparent 57%, transparent 62%, #000 62%, #000 68%, transparent 68%);
+  }
+  .hero::after { /* grid floor */
+    content: ""; position: absolute; left: -50%; right: -50%; bottom: -120px; height: 200px;
+    background-color: #16052e;
+    background-image: linear-gradient(#2ef2ff88 2px, transparent 2px), linear-gradient(90deg, #2ef2ff88 2px, transparent 2px);
+    background-size: 70px 34px; transform: perspective(240px) rotateX(55deg); transform-origin: top;
+    border-top: 3px solid var(--pink); box-shadow: 0 -4px 18px var(--pink);
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 0 0 3px var(--pink), 0 0 30px var(--pink); }
+  h1 { margin: 22px 0 0; font-weight: 400; line-height: 1; }
+  .kiss { display: block; font-family: "Dancing Script", cursive; font-size: clamp(64px, 13vw, 118px); color: #fff;
+    text-shadow: 0 0 6px var(--pink), 0 0 20px var(--pink), 0 0 42px var(--pink); }
+  .club { display: block; font-family: "Noto Serif", Georgia, serif; font-weight: 900; font-size: clamp(30px, 6vw, 52px);
+    letter-spacing: .32em; margin: 6px 0 0 .32em; color: #ffe7a8; text-shadow: 0 0 8px var(--gold), 0 0 24px var(--gold); }
+  .tagline { margin: 22px auto 0; max-width: 560px; font-size: 19px; color: #ffe9f6; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 15px 30px; border-radius: 16px;
+    background: var(--pink); color: #fff; font-weight: 700; font-size: 18px; text-decoration: none;
+    box-shadow: 0 0 0 3px var(--gold), 0 0 26px #ff2e97aa; transition: transform .15s; }
+  .cta:hover { transform: translateY(-2px); }
+  .cta svg { width: 22px; height: 22px; }
+  .soon { display: block; margin-top: 10px; font-size: 14px; color: #ffd9ec; }
+
+  /* ---------- sections */
+  section { padding: 64px 0; }
+  h2 { margin: 0 0 8px; font-family: "Dancing Script", cursive; font-size: 46px; font-weight: 700; text-align: center;
+    color: #fff; text-shadow: 0 0 10px var(--cyan); }
+  .lead { text-align: center; color: var(--muted); margin: 0 auto 36px; max-width: 620px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid #ff2e9755; border-radius: 18px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; color: var(--gold); }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .card .em { font-size: 26px; display: block; margin-bottom: 8px; }
+
+  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; }
+  .shots figure { flex: 0 0 min(86%, 620px); margin: 0; scroll-snap-align: center; }
+  .shots img { width: 100%; display: block; border-radius: 14px; box-shadow: 0 0 0 2px #2ef2ff88, 0 10px 30px #0008; }
+  .shots figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 15px; }
+
+  .rules { background: linear-gradient(180deg, var(--bg), #1a0836); }
+  .rules ul { max-width: 720px; margin: 0 auto; padding-left: 22px; color: var(--muted); }
+  .rules li { margin: 8px 0; }
+  .rules b { color: var(--text); }
+
+  footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-size: 15px; border-top: 1px solid #ff2e9744; }
+  footer a { margin: 0 10px; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .hero { padding: 52px 0 130px; }
+    .hero::before { width: 260px; height: 260px; margin-left: -130px; }
+    section { padding: 48px 0; }
+    h2 { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="images/icon-256.png" alt="Kiss Shot Club app icon" width="112" height="112">
+    <h1><span class="kiss">Kiss Shot</span><span class="club">CLUB</span></h1>
+    <p class="tagline">Neon pool in a synthwave saloon. Play 8-Ball and 9-Ball against the AI or a friend, then take on hand-made trick-shot challenges.</p>
+    <!-- Replace the link below once the app is live on Google Play. -->
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.billiards.shotclub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10.2-9.5L4 2.5zm11.6 8.2 2.9-2.7-11-6.3 8.1 9zm0 2.6-8.1 9 11-6.3-2.9-2.7zm4.5-2.6-2.6-1.5-3 2.8 3 2.8 2.6-1.5c.9-.5.9-1.9 0-2.6z"/></svg>
+      Get it on Google Play
+    </a>
+    <span class="soon">Free on Android phones and tablets</span>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>What's inside</h2>
+      <p class="lead">Real ball physics, neon style and plenty to master, all in a small download.</p>
+      <div class="features">
+        <div class="card"><span class="em">🎱</span><h3>8-Ball &amp; 9-Ball</h3><p>Full rules with called pockets, push outs, three-foul limit and best-of-1, 3, 5 or 7 matches.</p></div>
+        <div class="card"><span class="em">🤖</span><h3>Three AI levels</h3><p>Easy, Medium and Hard opponents that plan their shots, or pass the phone for two-player games.</p></div>
+        <div class="card"><span class="em">⭐</span><h3>15 challenges</h3><p>Bank shots, combos, draw and stop shots, rotation and the full rack. Fewer shots earn more stars.</p></div>
+        <div class="card"><span class="em">🎓</span><h3>Learn by playing</h3><p>Six short lessons teach aiming, fine aim, spin, ball in hand, banks and calling the 8.</p></div>
+        <div class="card"><span class="em">🏆</span><h3>Achievements</h3><p>Twelve goals to chase. Earn them to unlock new cloth colours and ball sets for your table.</p></div>
+        <div class="card"><span class="em">🔁</span><h3>Instant replay</h3><p>Watch your last shot again, from the break to the final kiss.</p></div>
+        <div class="card"><span class="em">🌀</span><h3>Spin that matters</h3><p>Follow, draw and side spin with a true rolling-and-sliding physics model.</p></div>
+        <div class="card"><span class="em">🎶</span><h3>Synthwave vibes</h3><p>An original soundtrack, crowd cheers for great shots and haptic feedback on every hit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="lead">Swipe through the club.</p>
+      <div class="shots">
+        <figure><img src="images/gameplay.jpg" alt="An 8-Ball rack in play with the aiming guide" loading="lazy"><figcaption>Line up the shot with the aiming guide</figcaption></figure>
+        <figure><img src="images/menu.jpg" alt="Main menu with game, match length and opponent choices" loading="lazy"><figcaption>Pick your game, match length and opponent</figcaption></figure>
+        <figure><img src="images/challenges.jpg" alt="Challenge select screen with three worlds" loading="lazy"><figcaption>Three worlds of challenges</figcaption></figure>
+        <figure><img src="images/challenge-level.jpg" alt="Draw Back challenge with a target box for the cue ball" loading="lazy"><figcaption>Pot the ball and land the cue ball in the box</figcaption></figure>
+        <figure><img src="images/three-stars.jpg" alt="Three-star result card" loading="lazy"><figcaption>Clear it in par for three stars</figcaption></figure>
+        <figure><img src="images/tutorial.jpg" alt="Tutorial lesson with on-screen hint" loading="lazy"><figcaption>Six quick lessons for new players</figcaption></figure>
+        <figure><img src="images/profile.jpg" alt="Profile with stats and achievements" loading="lazy"><figcaption>Track your stats and achievements</figcaption></figure>
+        <figure><img src="images/table-style.jpg" alt="Table style screen with cloth colours and ball sets" loading="lazy"><figcaption>Unlock cloths and ball sets</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules">
+    <div class="wrap">
+      <h2>How to play</h2>
+      <p class="lead">Three touches are all it takes.</p>
+      <ul>
+        <li><b>Aim:</b> drag on the table. Hold the &lt; and &gt; buttons for tiny adjustments.</li>
+        <li><b>Spin:</b> tap the spin ball. Low for draw, high for follow, left or right for side.</li>
+        <li><b>Shoot:</b> pull the power bar down and let go.</li>
+        <li><b>Ball in hand:</b> after a foul, drag the cue ball where you want it.</li>
+        <li><b>On the 8:</b> tap a pocket to call it before you shoot.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="mailto:chonguoiviet2018@gmail.com">Contact</a>
+    <p>&copy; 2026 FlixTeam VN. All rights reserved.<br>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+</body>
+</html>
